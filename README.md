@@ -25,10 +25,10 @@ Environments: Microsoft Windows 11 Home (Host) & Windows Subsystem for Linux (WS
 
  #### Thread Synchronisation Pipeline
 <ins>Thread 1</ins>\
-Frame Receiver Thread (Daemon Thread) that continuously receives raw frames from the server on Windows and updates the shared raw frame buffer\
+Frame Receiver Thread (Daemon Thread) that continuously receives raw frames from the server on Windows and updates the shared raw frame buffer
 
 <ins>Thread 2</ins>\
-Frame Processor Thread (Daemon Thread) that continuously pulls the latest raw frame from the shared raw frame buffer and executes LibreYOLO object detection on it using the LibreYOLO9s model (which is pretrained and imported). The image is annotated with box-bounding around objects, class labelling and a certainty score. The thread then updates the shared processed frame buffer\
+Frame Processor Thread (Daemon Thread) that continuously pulls the latest raw frame from the shared raw frame buffer and executes LibreYOLO object detection on it using the LibreYOLO9s model (which is pretrained and imported). The image is annotated with box-bounding around objects, class labelling and a certainty score. The thread then updates the shared processed frame buffer
 
 <ins>Thread 3</ins>\
-Main Flask Thread which continuously accesses the latest annotated frame from the shared processed frame buffer and serves it as an HTTP MJPEG video stream to the browser\
+Main Flask Thread which continuously accesses the latest annotated frame from the shared processed frame buffer and serves it as an HTTP MJPEG video stream to the browser
