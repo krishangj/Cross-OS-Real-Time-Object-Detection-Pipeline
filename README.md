@@ -14,7 +14,7 @@ Language: Python 3.14.4\
 Computer Vision: LibreYOLO, OpenCV, numpy\
 Concurrency and Networking: Python's modules (socket, socketserver, struct, subprocess, threading, time)\
 Web Framework: Flask\
-Environments: Microsoft Windows 11 Home (Host) & Windows Subsystem for Linux (WSL2)\
+Environments: Microsoft Windows 11 Home (Host) & Windows Subsystem for Linux (WSL2)
 
 ### System Architecture and Concurrency Model
 
