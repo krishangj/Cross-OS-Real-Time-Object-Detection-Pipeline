@@ -149,7 +149,6 @@ This continues for further frames, with a degree of concurrency achieved using P
 #### TO CS50x Staff at Harvard
 * The programming knowledge you have imbued me with extends far beyond the languages and tech stacks covered in the course syllabus. I am grateful to the CS50 Staff for demystifying the world of full-stack programming and giving me the chance to build my maiden project.
 * Beyond academics, the patience and commitment displayed by the CS50x Staff will stick with me for a long time.
-* Thank you!
 
 ### Further citations and notices can be viewed in the THIRD-PARTY-NOTICES.md file in accordance with licensing requirements as well as the comments on my code in my codebase.
 
