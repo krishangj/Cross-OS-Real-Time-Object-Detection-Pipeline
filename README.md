@@ -28,10 +28,10 @@ Environments: Microsoft Windows 11 Home (Host) & Windows Subsystem for Linux (WS
 Frame Receiver Thread (Daemon Thread) that continuously receives raw frames from the server on Windows and updates the shared raw frame buffer
 
 <ins>Thread 2</ins>\
-Frame Processor Thread (Daemon Thread) that continuously pulls the latest raw frame from the shared raw frame buffer and executes LibreYOLO object detection on it using the LibreYOLO9s model (which is pretrained and imported). The image is annotated with box-bounding around objects, class labelling and a certainty score. The thread then updates the shared processed frame buffer
+Frame Processor Thread (Daemon Thread) that continuously pulls the latest raw frame from the shared raw frame buffer and executes LibreYOLO object detection on it using the LibreYOLO9s model (which is pretrained and imported). The image is annotated with box-bounding around objects, class labelling and a certainty score. The thread then updates the shared processed frame buffer.
 
 <ins>Thread 3</ins>\
-Main Flask Thread which continuously accesses the latest annotated frame from the shared processed frame buffer and serves it as an HTTP MJPEG video stream to the browser
+Main Flask Thread which continuously accesses the latest annotated frame from the shared processed frame buffer and serves it as an HTTP MJPEG video stream to the browser.
 
 ### Implementation Details
 ```
@@ -56,8 +56,10 @@ Main Flask Thread which continuously accesses the latest annotated frame from th
 |                                                                                                              |
 +--------------------------------------------------------------------------------------------------------------+
 
-Note: The codebase isolates lower-level hardware capture and socket management into win_capture_utils.py and wsl_stream_utils.py.
-      This modular approach allows the main execution scripts to focus on control flow and threading coordination with the help of custom functions        imported from the utils scripts
+Note:
+The codebase isolates lower-level hardware capture and socket management into win_capture_utils.py and wsl_stream_utils.py.
+This modular approach allows the main execution scripts to focus on control flow and threading coordination with the help of custom functions
+imported from the utils scripts
 ```
 #### Pipeline Breakdown (Life Cycle of a Single Camera Frame)
 
@@ -96,3 +98,8 @@ This continues for further frames, with a degree of concurrency achieved using P
   
 #### Limitations
 
+1. Currently, this MVP application cannot support more than 1 user accessing the HTTP server to view the MJPEG footage. Hence, further configuration of the server and Flask application would be necessary to allow support for multiple users concurrently.
+
+2. Given that this project is implemented on developmental servers, the true limits of frame processing are difficult to estimate. Furthermore, for further use of this framework in the future to cater to more specific use cases, further guards against invalid or malicious user input would be necessary.
+
+3. This project, in its current version, was tested on a consumer laptop and operated across the Windows host OS and a virtual machine-based Ubuntu OS. Implementing this project across 2 separate machines running different Operating Systems presents a scaling challenge, especially with regards to establishing secure connections and dealing with fluctuations in power and socket network availability.
