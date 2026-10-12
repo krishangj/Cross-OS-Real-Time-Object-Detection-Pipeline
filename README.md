@@ -32,3 +32,50 @@ Frame Processor Thread (Daemon Thread) that continuously pulls the latest raw fr
 
 <ins>Thread 3</ins>\
 Main Flask Thread which continuously accesses the latest annotated frame from the shared processed frame buffer and serves it as an HTTP MJPEG video stream to the browser
+
+### Implementation Details
+```
++--------------------------------------------------------------------------------------------------------------+
+| WINDOWS HOST OS (WINDOWS 11)                                                                                 |
+|                                                                                                              |
+| Scripts                                                                                                      |
+|    |-- win_camera_streamer.py (Main executable & TCP Sender)                                                 |
+|    |-- win_capture_utils.py   (Helper script from which custom functions are imported into the executable)   |
+|                                                                                                              |
++--------------------------------------------------------------------------------------------------------------+
+                                                      |
+                                                      | Network Socket / TCP Stream
+                                                      |
+                                                      V
++--------------------------------------------------------------------------------------------------------------+
+| WINDOWS SUBSYSTEM FOR LINUX (WSL2, Ubuntu)                                                                   |
+|                                                                                                              |
+| Scripts                                                                                                      | 
+|    |-- wsl_vision_proxy.py (Main executable)                                                                 |
+|    |-- wsl_stream_utils.py (Helper script from which custom functions are imported into the executable)      |
+|                                                                                                              |
++--------------------------------------------------------------------------------------------------------------+
+
+Note: The codebase isolates lower-level hardware capture and socket management into win_capture_utils.py and wsl_stream_utils.py.
+      This modular approach allows the main execution scripts to focus on control flow and threading coordination with the help of custom functions        imported from the utils scripts
+```
+#### Pipeline Breakdown (Life Cycle of a Single Camera Frame)
+
+1. win_camera_streamer.py, together with win_capture_utils.py, spins up a server on Windows Host OS that accesses the laptop camera and captures an image frame from the camera.
+
+2. wsl_vision_proxy.py, together with wsl_stream_utils.py, spins up a multithreaded server on WSL that establishes a TCP connection with the Windows OS Server. This server's daemon frame receiver thread requests the Windows server for an image frame.
+
+3. The frame data is compressed in jpeg format, packaged, serialised and then sent over TCP by the Windows server to the WSL server.
+
+4. The frame receiver thread of the wsl server, upon receiving the frame data payload, deserialises and unpacks it, and then updates a thread-safe buffer containing the latest raw frame.
+
+5. The latest raw frame is retrieved from this thread-safe buffer by the daemon frame processor thread and processed through the LibreYOLO9s model, which will annotate it with bounding boxes around identified objects, labelling of object class, and certainty scores. This annotated frame is then stored in a thread-safe frame buffer containing the latest annotated frame.
+
+6. The main Flask thread will access the latest annotated frame from the thread-safe buffer and stream it over HTTP on a browser in MJPEG format. 
+
+This continues for further frames, with a degree of concurrency achieved using Python's native threading module to lock the frame buffers' access to other threads when one thread is accessing them. The use of these buffers to ensure that the latest possible frame is accessed at each point in time by the frame processor and main Flask threads. This thereby ensures smooth and non-laggy annotated video feed in the browser MJPEG footage.
+
+#### Key Design Choices
+
+
+
