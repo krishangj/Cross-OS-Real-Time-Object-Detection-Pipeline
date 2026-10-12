@@ -153,4 +153,4 @@ This continues for further frames, with a degree of concurrency achieved using P
 
 ### Further citations and notices can be viewed in the THIRD-PARTY-NOTICES.md file in accordance with licensing requirements as well as the comments on my code in my codebase.
 
-### 
+### Please refer to LICENSE.md for permissions and copyright matters, thank you.
