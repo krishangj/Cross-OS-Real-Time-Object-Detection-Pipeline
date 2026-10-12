@@ -16,6 +16,41 @@ Concurrency and Networking: Python's modules (socket, socketserver, struct, subp
 Web Framework: Flask\
 Environments: Microsoft Windows 11 Home (Host) & Windows Subsystem for Linux (WSL2)
 
+### Getting Started and Installation Instructions
+
+### Pre-requisites
+* Python 3.14.7 or later
+* pip (Python package manager)
+* Windows Host OS (Windows 11 or later)
+* Windows Subsystem for Linux (WSL2)
+* Web camera
+
+#### Installation Instructions
+Once you have installed Python, pip and Windows Subsystem for Linux, it is necessary to set up and activate a Python virtual environment on WSL to create an isolated environment to keep this project's specific WSL-side dependencies separate from the global Python installation and your other folder dependencies.
+
+1. Open your terminal inside the directory you have made for this project's WSL-side scripts and run the following commands:
+   >python -m venv venv
+   >source venv/bin/activate
+
+   Note: The first command creates a folder named venv in your project directory holding a dedicated copy of the Python interpreter and package manager, while the second command activates this virtual environment.\
+   Tip: Once your virtual environment is activated successfully, your terminal prompt will change to show "(venv)" at the beginning, indicating that you are within the isolated environment.
+
+2. Install the required packages and dependencies on Windows.
+   >pip install -r requirements-windows.txt
+
+3. Install the required packages and dependencies on WSL.
+   >pip install -r requirements-wsl.txt
+
+4. On Windows, run this command to start up the server that will access your camera.
+   >python win_camera_streamer.py
+
+5. On WSL, run this command to start up the multithreaded proxy server that will receive camera frames from the Windows server and process them through the pretrained imported LibreYOLO9s model.
+   >python wsl_vision_proxy.py
+
+6. Navigate to http://localhost:5001 or the link that pops up to view the MJPEG footage.
+
+7. Once done, press Ctrl + C for the WSL server followed by pressing Ctrl + C for the Windows server.
+
 ### System Architecture and Concurrency Model
 
 #### System Layout
@@ -103,3 +138,19 @@ This continues for further frames, with a degree of concurrency achieved using P
 2. Given that this project is implemented on developmental servers, the true limits of frame processing are difficult to estimate. Furthermore, for further use of this framework in the future to cater to more specific use cases, further guards against invalid or malicious user input would be necessary.
 
 3. This project, in its current version, was tested on a consumer laptop and operated across the Windows host OS and a virtual machine-based Ubuntu OS. Implementing this project across 2 separate machines running different Operating Systems presents a scaling challenge, especially with regards to establishing secure connections and dealing with fluctuations in power and socket network availability.
+
+### Acknowledgements
+
+#### AI Usage
+
+* Special thanks to CS50's Duck Debugger AI and Gemini (Google's AI Collaborator) for assistance with debugging and structuring project documentation
+* All AI usage was conducted in accordance with the CS50x Course's Academic Honesty clause, with unnegotiable emphasis on amplifying and NOT supplanting my productivity with AI. This is also aligned with my belief that AI should be a helpful programming tool and NOT the driver of application programming decisionmaking.
+
+#### TO CS50x Staff at Harvard
+* The programming knowledge you have imbued me with extends far beyond the languages and tech stacks covered in the course syllabus. I am grateful to the CS50 Staff for demystifying the world of full-stack programming and giving me the chance to build my maiden project.
+* Beyond academics, the patience and commitment displayed by the CS50x Staff will stick with me for a long time.
+* Thank you!
+
+### Further citations and notices can be viewed in the THIRD-PARTY-NOTICES.md file in accordance with licensing requirements as well as the comments on my code in my codebase.
+
+### 
