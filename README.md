@@ -77,5 +77,22 @@ This continues for further frames, with a degree of concurrency achieved using P
 
 #### Key Design Choices
 
+1. Request-Receive Pull Model Architecture (Communication between both servers)
+   - Using a simple custom API, the Windows server is designed to only send a frame to the WSL server upon being requested.
+   - This allows the proxy server carrying out the computer vision processing task to dictate the flow of data between the servers.
+   - A form of rate limiting is introduced, preventing the Windows server from wasting CPU cycles to serialise and send frames that might not be processed by the WSL server
+   - TCP buffer bloat is eliminated where the receiver WSL server is slower than the Windows server.
+   - Network bandwidth is used efficiently and only when the processing end is ready to receive further frames
 
+2. 3-Stage Producer-Consumer Pipeline Architecture
+   - Frame receiving, frame processing and Flask MJPEG streaming over HTTP are decoupled, with thread-safe buffers used to ensure that only the latest frame is accessed by the frame processing and Flask thread.
+   - Lag accumulation is thus prevented as the buffers are constantly being updated by each producer thread for the consumer threads downstream to access.
+   - The buffers are implemented by defining a SharedFrameBuffer class with thread locks abstracted away.
+   - The main Flask thread also always remains unblocked by the processing and frame receiving tasks handled separately in the server.
+
+3. MJPEG Streaming with Flask Main Thread over HTTP
+   - Many legacy browsers support MJPEG streaming over HTTP.
+   - No plugins, extensions or JavaScript processing is required generally by clients viewing the footage, thus allowing footage to be streamed with low latency and low power on client devices
+  
+#### Limitations
 
