@@ -144,7 +144,7 @@ This continues for further frames, with a degree of concurrency achieved using P
 #### AI Usage
 
 * Special thanks to CS50's Duck Debugger AI and Gemini (Google's AI Collaborator) for assistance with debugging and structuring project documentation
-* All AI usage was conducted in accordance with the CS50x Course's Academic Honesty clause, with unnegotiable emphasis on amplifying and NOT supplanting my productivity with AI. This is also aligned with my belief that AI should be a helpful programming tool and NOT the driver of application programming decisionmaking.
+* All AI usage was conducted in accordance with the CS50x Course's Academic Honesty clause, with non-negotiable emphasis on amplifying and NOT supplanting my productivity with AI. This is also aligned with my belief that AI should be a helpful programming tool and NOT the driver of application programming decisionmaking.
 
 #### TO CS50x Staff at Harvard
 * The programming knowledge you have imbued me with extends far beyond the languages and tech stacks covered in the course syllabus. I am grateful to the CS50 Staff for demystifying the world of full-stack programming and giving me the chance to build my maiden project.
