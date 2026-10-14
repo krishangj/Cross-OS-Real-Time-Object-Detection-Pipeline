@@ -1,6 +1,6 @@
 # PROJECT TITLE: Cross-OS Real Time Object Detection Pipeline
 ## TAGLINE: A Real-Time Cross-OS Object Detection Streaming Pipeline
-### **VIDEO LINK: To Be Inserted**
+### **VIDEO LINK: https://youtu.be/6LRS_Qkm_dI
 
 ### CHALLENGE
 
