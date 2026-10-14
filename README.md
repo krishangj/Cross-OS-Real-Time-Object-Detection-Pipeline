@@ -1,4 +1,4 @@
-# PROJECT TITLE: WSL Vision Proxy
+# PROJECT TITLE: Cros-OS Real Time Object Detection Pipeline
 ## TAGLINE: A Real-Time Cross-OS Object Detection Streaming Pipeline
 ### **VIDEO LINK: To Be Inserted**
 
